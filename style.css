@@ -1,116 +1,340 @@
 :root {
-    --text-color: #DBE4EF;
-    --card-front-color: #144480;
-    --card-back-color: #00F4BF;
+    color-scheme: dark;
+    font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    color: #e8f1f3;
+    background: #061018;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    --muted: #9aadb2;
+    --mint: #78ebd0;
+    --line: rgba(195, 230, 229, 0.16);
+}
+
+* {
+    box-sizing: border-box;
 }
 
 body {
-    background: url('img/bg-desktop.webp');
-    font-family: Bai Jamjuree;
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #061018;
+    background-image: url("bg-desktop.webp");
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
 }
 
-#container {
-    display: flex; 
-    flex-wrap: wrap;
+button,
+body {
+    font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+
+.pagina {
+    width: min(100% - 3rem, 1120px);
+    min-height: 100vh;
+    margin-inline: auto;
+    padding-block: clamp(3rem, 8vh, 6.5rem) 2rem;
+}
+
+.cabecalho {
+    max-width: 690px;
+    margin-bottom: clamp(3rem, 8vh, 5.75rem);
+}
+
+.cabecalho__marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 1.25rem;
+    color: var(--mint);
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.16em;
+}
+
+.cabecalho__marca span {
+    font-size: 1rem;
+}
+
+h1,
+h2,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    max-width: 650px;
+    margin-bottom: 1rem;
+    font-size: clamp(2.7rem, 6vw, 5.25rem);
+    font-weight: 650;
+    letter-spacing: -0.065em;
+    line-height: 0.99;
+}
+
+h1 span {
+    color: var(--mint);
+}
+
+.cabecalho__descricao {
+    max-width: 490px;
+    margin-bottom: 0;
+    color: #bac8cb;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    line-height: 1.65;
+}
+
+.estudo__topo {
+    display: flex;
+    align-items: flex-end;
     justify-content: space-between;
-    padding: 4rem;
-    gap: 3rem;
+    gap: 1.5rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.estudo__topo h2 {
+    margin-bottom: 0.35rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+.estudo__status {
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.45rem;
+}
+
+.filtro {
+    min-height: 2.35rem;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(5, 15, 23, 0.52);
+    color: #c2d0d2;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.filtro:hover,
+.filtro[aria-pressed="true"] {
+    border-color: rgba(120, 235, 208, 0.6);
+    background: rgba(120, 235, 208, 0.12);
+    color: var(--mint);
+}
+
+.filtro:focus-visible,
+.cartao:focus-visible {
+    outline: 3px solid #a0f7df;
+    outline-offset: 4px;
+}
+
+.cartoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+    gap: 1rem;
 }
 
 .cartao {
-    margin: 1rem 1rem;
-    height: 20rem;
-    flex-grow: 1;
-    flex-basis: calc(33% - 6rem);
+    min-width: 0;
+    min-height: 18rem;
+    aspect-ratio: 1.08 / 1;
+    border-radius: 1.1rem;
+    cursor: pointer;
+    perspective: 1100px;
+}
+
+.cartao[hidden] {
+    display: none;
 }
 
 .cartao__conteudo {
-    background-color: var(--card-front-color);
-    text-align: center;
-    /* background-color: aquamarine; */
+    position: relative;
+    width: 100%;
     height: 100%;
+    min-height: inherit;
+    border: 1px solid rgba(195, 230, 229, 0.16);
+    border-radius: inherit;
     transform-style: preserve-3d;
-    transition: transform 300ms ease-in-out;
+    transition: transform 550ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 200ms ease;
 }
 
-.cartao__conteudo h3 {
-    color: var(--text-color);
-    border: 1px solid var(--text-color);
-    text-align: left;
-    padding: 0.5rem;
-    position: absolute;
-    margin: 0.6rem;
-    border-radius: 0.6rem;
-    font-size: 1vw;
-    backface-visibility: hidden;
-}
-
-.cartao__conteudo p {
-    margin-top: 1rem;
-    padding: 2rem;
-    margin-top: 4rem;
-    font-size: 1.4vw;
-}
-
-.cartao__conteudo__pergunta p {
-    color: var(--text-color);
-    font-weight: 500;
-}
-
-.cartao__conteudo__resposta p {
-    color: var(--card-back-color);
-    font-weight: 700;
+.cartao:hover .cartao__conteudo {
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.24);
 }
 
 .cartao.active .cartao__conteudo {
     transform: rotateY(180deg);
 }
 
-.cartao__conteudo__pergunta,
-.cartao__conteudo__resposta {
-    backface-visibility: hidden;
+.cartao__face {
     position: absolute;
-    height: 100%;
-    width: 100%;
-    box-sizing: border-box;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem;
+    overflow: hidden;
+    border-radius: inherit;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
 }
 
-.cartao__conteudo__resposta {
+.cartao__frente {
+    background: linear-gradient(145deg, rgba(20, 54, 63, 0.94), rgba(7, 20, 32, 0.96));
+}
+
+.cartao__verso {
+    background: linear-gradient(145deg, rgba(16, 77, 73, 0.98), rgba(7, 37, 43, 0.98));
     transform: rotateY(180deg);
-    background-color: rgba(0, 244, 191, 0.2);
-    border: 4px solid var(--card-back-color);
 }
 
-footer {
-    background-color: black;
-    color: white;
-    position: fixed;
-    bottom: 0;
+.cartao__categoria {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.7rem;
+    padding: 0.2rem 0.65rem;
+    border: 1px solid rgba(120, 235, 208, 0.34);
+    border-radius: 999px;
+    color: var(--mint);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.cartao__texto {
+    display: grid;
+    flex: 1;
     width: 100%;
-    height: 2rem;
-}
-
-footer p {
+    place-items: center;
+    padding: 0.8rem 0.25rem;
     text-align: center;
-    font-size: 0.6rem;
-    margin-top: 0.5rem;
 }
 
-@media (max-width: 560px) {
-    
+.cartao__texto p {
+    margin: 0;
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-weight: 550;
+    letter-spacing: -0.025em;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.cartao__resposta p {
+    color: #b7ffe9;
+}
+
+.cartao__dica {
+    align-self: flex-end;
+    color: rgba(216, 233, 234, 0.66);
+    font-size: 0.72rem;
+}
+
+.cartao__dica span {
+    padding-left: 0.25rem;
+    color: var(--mint);
+    font-size: 0.9rem;
+}
+
+.rodape {
+    margin-top: 3.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.78rem;
+    text-align: center;
+}
+
+.rodape p {
+    margin: 0;
+}
+
+.rodape span {
+    padding-inline: 0.25rem;
+    color: var(--mint);
+}
+
+@media (max-width: 900px) {
     body {
-        background: url('img/bg-mobile.webp'), no-repeat cover;
+        background-image: url("bg-tablet.webp");
+    }
+
+    .pagina {
+        width: min(100% - 2.5rem, 760px);
+    }
+
+    .cabecalho {
+        margin-bottom: 3.5rem;
     }
 
     .cartao {
-        flex: 1 0 calc(100% - 1rem)
+        min-height: 17rem;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        background-image: url("bg-mobile.webp");
+        background-attachment: scroll;
+        background-size: 100% auto;
     }
 
-    .cartao__conteudo h3 {
-        font-size: 3vw;
+    .pagina {
+        width: min(100% - 2rem, 440px);
+        padding-top: 3.25rem;
     }
 
-    .cartao__conteudo p {
-        font-size: 3.8vw;
+    .cabecalho {
+        margin-bottom: 3rem;
+    }
+
+    h1 {
+        max-width: 420px;
+        font-size: clamp(2.65rem, 13vw, 4rem);
+    }
+
+    .estudo__topo {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .filtros {
+        justify-content: flex-start;
+    }
+
+    .cartoes {
+        grid-template-columns: 1fr;
+    }
+
+    .cartao {
+        min-height: 16.5rem;
+        aspect-ratio: 1.15 / 1;
+    }
+
+    .rodape {
+        margin-top: 2.5rem;
+        line-height: 1.6;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }

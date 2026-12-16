@@ -1,23 +1,23 @@
 criaCartao(
     'Programação',
     'O que é Python?',
-    'O Python é uma linguagem de programação'
+    'Python é uma linguagem de programação conhecida por sua sintaxe clara e versátil.'
 )
 
 criaCartao(
     'Geografia',
-    'Qual a capital da França?',
-    'A capital da França é Paris'
+    'Qual é a capital da França?',
+    'Paris é a capital e a cidade mais populosa da França.'
 )
 
 criaCartao(
     'Programação',
     'O que é uma função?',
-    'Uma função é um bloco de código que executa alguma tarefa'
+    'É um bloco reutilizável de código que executa uma tarefa e pode receber dados.'
 )
 
 criaCartao(
-    'Lingua inglesa',
-    'Como se diz oi em Inglês?',
-    'Oi em ingles é HI (RAI)'
+    'Língua inglesa',
+    'Como se diz “oi” em inglês?',
+    '“Oi” em inglês é “hi”.'
 )
